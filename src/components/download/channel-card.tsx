@@ -1,6 +1,7 @@
 import { ArrowUpRight, Download, Package, Store } from "lucide-react";
 
 import Badge from "@/components/arc/badge/badge";
+import Button from "@/components/arc/button/button";
 import { CodeBlock } from "@/components/download/code-block";
 import { LinkButton } from "@/components/site/link-button";
 import type { Channel, ChannelKind } from "@/lib/channels";
@@ -11,7 +12,10 @@ const kinds: Record<ChannelKind, { label: string; icon: typeof Store }> = {
   direct: { label: "Direct download", icon: Download },
 };
 
-/** One way to get ZePhone: what it is, whether it is open yet, and what to run or press. */
+/**
+ * One way to get ZePhone: what it is, whether it is open yet, and what to run or press. Before it is open, the card still shows what it
+ * will offer, dimmed, so the visitor knows what to expect.
+ */
 export function ChannelCard({ channel }: { channel: Channel }) {
   const kind = kinds[channel.kind];
   const soon = channel.state === "soon";
@@ -41,23 +45,30 @@ export function ChannelCard({ channel }: { channel: Channel }) {
 
       {soon ? (
         <p className="rounded-lg border border-dashed border-line-strong px-3.5 py-2.5 text-sm text-muted-foreground">
-          {channel.kind === "store" ? "The listing is ready and waits for its first version." : "It becomes available with the first release."}
+          {channel.kind === "store" ? "The listing is ready and waits for its first version." : "It becomes available with the first release. Here is how it will work."}
         </p>
-      ) : (
-        <div className="flex flex-col gap-3">
+      ) : null}
+
+      {channel.actions.length > 0 ? (
+        <div className={soon ? "flex flex-col gap-3 opacity-55" : "flex flex-col gap-3"}>
           <div className="flex flex-wrap gap-2">
             {channel.actions.map((action) =>
-              action.type === "link" ? (
+              action.type !== "link" ? null : soon ? (
+                <Button key={action.label} variant="secondary" disabled>
+                  {action.label}
+                </Button>
+              ) : (
                 <LinkButton key={action.label} href={action.href} external={action.external} variant="primary" size="md">
                   {action.label}
                   <ArrowUpRight className="size-4 opacity-70" aria-hidden="true" />
                 </LinkButton>
-              ) : null,
+              ),
             )}
           </div>
           {channel.actions.map((action, index) => (action.type === "command" ? <CodeBlock key={index} lines={action.lines} label={action.label ?? "Terminal"} /> : null))}
         </div>
-      )}
+      ) : null}
+
       {channel.note ? <p className="text-xs leading-relaxed text-muted-foreground">{channel.note}</p> : null}
     </article>
   );

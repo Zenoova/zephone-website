@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
 
 import { ChannelCard } from "@/components/download/channel-card";
 import { GroupTabs } from "@/components/download/group-tabs";
@@ -21,7 +22,15 @@ export async function generateMetadata({ params }: PageProps<"/download/[platfor
   return { title: `Download for ${platformNames[platform]}`, description: `Every way to install ZePhone on ${platformNames[platform]}, with the commands to run.` };
 }
 
-export default async function PlatformDownload({ params }: PageProps<"/download/[platform]">) {
+export default function PlatformDownload({ params }: PageProps<"/download/[platform]">) {
+  return (
+    <Suspense fallback={<div className="h-[60vh]" aria-hidden="true" />}>
+      <PlatformContent params={params} />
+    </Suspense>
+  );
+}
+
+async function PlatformContent({ params }: { params: PageProps<"/download/[platform]">["params"] }) {
   const { platform } = await params;
   if (!isPlatform(platform)) notFound();
   // On an iPhone or an iPad the store is the only way: once the listing is public, the page sends the visitor straight to it.
