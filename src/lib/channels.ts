@@ -43,7 +43,7 @@ const releases = `${site.repoUrl}/releases`;
 
 function store(id: string, name: string, summary: string, s: { live: boolean; url: string }, label: string, note?: string): Channel {
   const live = s.live && s.url !== "";
-  return { id, name, kind: "store", summary, state: live ? "live" : "soon", actions: live ? [{ type: "link", label, href: s.url, external: true }] : [], note };
+  return { id, name, kind: "store", summary, state: live ? "live" : "soon", actions: [{ type: "link", label, href: s.url, external: true }], note };
 }
 
 /** A channel that is fed by the GitHub releases: it exists as soon as the first release does. */
