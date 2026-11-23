@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# zephone-website
 
-## Getting Started
+The website of [ZePhone](https://github.com/Zenoova/ZePhone), the SIP softphone for every device: `zephone.zenoova.com`.
 
-First, run the development server:
+Next.js 16 (App Router, Cache Components), Tailwind CSS 4, dark mode only. The components come from shadcn registries:
+[Arc UI](https://uiarc.dev) (button, popover, tabs, accordion, badge), [Aceternity UI](https://ui.aceternity.com) (the scroll animation of the
+hero), [Magic UI](https://magicui.design) (marquee, number ticker, blur fade, border beam), a GitHub stars counter from
+[chanhdai.com](https://chanhdai.com/components/github-stars), and the shadcn sheet, tooltip and separator. They were found with
+[Shoogle](https://shoogle.dev) and are installed as source (`npx shadcn@latest add <registry url>`), so they live in `src/components`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+|---|---|
+| The landing page (hero, features, bento, privacy, FAQ) | `src/components/landing/`, assembled in `src/app/page.tsx` |
+| The navbar (Zenoova mark, project switcher, links, GitHub stars, download button) | `src/components/site/navbar.tsx` |
+| The page frame of the rails and crosses (after harness.io) | `src/components/site/section.tsx`, the `rails`, `rule`, `hatch`, `dots` and `halo` utilities of `src/app/globals.css` |
+| The device detection and the download button that follows it | `src/lib/device.ts`, `src/lib/use-platform.ts`, `src/components/site/download-button.tsx` |
+| Every way to install, per platform and distribution | `src/lib/channels.ts` |
+| The star count and the releases (GitHub API, cached for an hour) | `src/lib/github.ts` |
+| The text pages (privacy, terms, support, licences) | `content/*.md`, the legal notice in `src/app/legal/page.tsx` and `src/lib/legal.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Download pages
 
-## Learn More
+`/download/<platform>` exists for `macos`, `ios`, `android`, `huawei`, `windows` and `linux`; the navbar and the hero send the visitor to the page of
+their device. Each channel is `live` or `soon`:
 
-To learn more about Next.js, take a look at the following resources:
+- channels fed by the GitHub releases (Homebrew, Scoop, the apt, dnf and pacman repositories, the installers, the APK) become live by
+  themselves when the first release of the `Zenoova/ZePhone` repository exists, and their direct links point at its assets;
+- the stores (App Store, Google Play, AppGallery, Galaxy Store, Aptoide, Microsoft Store) are switched by hand: set `live: true`
+  (and the URL, for the last three) in `stores` of `src/lib/channels.ts` when a listing is public. The page of the iPhone then redirects to
+  the App Store by itself;
+- winget, Chocolatey, the AUR and Snap are `soon` in `channels.ts` until their first package is published: change their `state`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pictures
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The screens come from the `store-assets` of the ZePhone repository (real screens of the application, with invented data):
 
-## Deploy on Vercel
+```bash
+node scripts/export-shots.mjs ../ZePhone/store-assets
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Before it goes live
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fill in `src/lib/legal.ts` (address, registration number, host of the website): the legal notice shows only what is set.
+- The Zenoova mark in `src/components/site/logos.tsx` is a stand-in: replace it with the real logo.
+- Host it where Next.js runs (Vercel, or any Node host) and point `zephone.zenoova.com` at it. The store listings use `/privacy` and `/support`.
