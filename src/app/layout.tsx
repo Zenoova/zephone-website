@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-theme="dark" className={`dark ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <TooltipProvider delay={200}>
+        <TooltipProvider delayDuration={200}>
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

@@ -51,7 +51,7 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-(--page) flex-wrap items-center justify-between gap-3 px-6 py-5 text-xs text-muted-foreground sm:px-10">
           <a href={site.company.url} className="flex items-center gap-2 transition-colors hover:text-foreground">
-            <ZenoovaMark className="size-4" />© {new Date().getFullYear()} {site.company.name}
+            <ZenoovaMark className="size-4" />© 2026 {site.company.name}
           </a>
           <span>ZePhone is built on the open-source Baresip engine.</span>
         </div>
