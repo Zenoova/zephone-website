@@ -1,7 +1,7 @@
 /** What the site says about itself, in one place. */
 export const site = {
   name: "ZePhone",
-  url: "https://zephone.zenoova.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://zephone.zenoova.com",
   description:
     "ZePhone is a SIP softphone for macOS, Windows, Linux, iPhone, iPad and Android. Bring your own PBX or provider: nothing to sign up for, no ads.",
   tagline: "Your SIP line, on every device.",
