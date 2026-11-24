@@ -4,8 +4,11 @@ import { Markdown } from "@/components/site/markdown";
 import { Section, SectionHeading } from "@/components/site/section";
 import { getReleases } from "@/lib/github";
 import { site } from "@/lib/site";
+import { pageMetadata, pages } from "@/lib/pages";
+import { JsonLd } from "@/components/site/json-ld";
+import { webPage } from "@/lib/jsonld";
 
-export const metadata: Metadata = { title: "Changelog", description: "What changed in each version of ZePhone." };
+export const metadata: Metadata = pageMetadata(pages.changelog);
 
 const formatDate = (iso: string) => (iso ? new Intl.DateTimeFormat("en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(iso)) : "");
 
@@ -13,6 +16,7 @@ export default async function Changelog() {
   const releases = await getReleases();
   return (
     <>
+      <JsonLd nodes={webPage(pages.changelog, { type: "CollectionPage", about: true })} />
       <Section crosses={false} className="border-t-0">
         <div className="halo pointer-events-none absolute inset-x-0 top-0 h-72" aria-hidden="true" />
         <div className="relative px-6 pt-20 pb-14 sm:px-12 md:pt-28">

@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import { DocumentPage } from "@/components/site/document-page";
 import { Markdown } from "@/components/site/markdown";
 import { readContent } from "@/lib/content";
+import { pages, pageMetadata } from "@/lib/pages";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "What ZePhone and this website do with your information: your calls stay between you and your SIP server." };
+export const metadata: Metadata = pageMetadata(pages.privacy);
 
 export default async function Page() {
   return (
-    <DocumentPage updated="November 23, 2026">
+    <DocumentPage page={pages.privacy} updated="November 23, 2026">
       <Markdown>{await readContent("privacy")}</Markdown>
     </DocumentPage>
   );

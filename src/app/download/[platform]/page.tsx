@@ -11,6 +11,9 @@ import { platformPage, stores } from "@/lib/channels";
 import { isPlatform, platformNames, platforms } from "@/lib/device";
 import { getReleases } from "@/lib/github";
 import { cn } from "@/lib/utils";
+import { pageMetadata, pages, platformPageInfo } from "@/lib/pages";
+import { JsonLd } from "@/components/site/json-ld";
+import { software, webPage } from "@/lib/jsonld";
 
 export function generateStaticParams() {
   return platforms.map((platform) => ({ platform }));
@@ -19,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/download/[platform]">): Promise<Metadata> {
   const { platform } = await params;
   if (!isPlatform(platform)) return {};
-  return { title: `Download for ${platformNames[platform]}`, description: `Every way to install ZePhone on ${platformNames[platform]}, with the commands to run.` };
+  return pageMetadata(platformPageInfo(platform));
 }
 
 export default function PlatformDownload({ params }: PageProps<"/download/[platform]">) {
@@ -42,6 +45,7 @@ async function PlatformContent({ params }: { params: PageProps<"/download/[platf
 
   return (
     <>
+      <JsonLd nodes={[...webPage(platformPageInfo(platform), { type: "CollectionPage", parent: pages.download, about: true }), software({ platform, version: release?.tag.replace(/^v/, "") })]} />
       <Section crosses={false} className="border-t-0">
         <div className="halo pointer-events-none absolute inset-x-0 top-0 h-72" aria-hidden="true" />
         <div className="relative flex flex-col gap-6 px-6 pt-16 pb-10 sm:px-12 md:pt-24">

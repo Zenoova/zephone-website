@@ -2,7 +2,7 @@ import Accordion from "@/components/arc/accordion/accordion";
 import { Section, SectionHeading } from "@/components/site/section";
 import Link from "next/link";
 
-const items = [
+export const faqItems = [
   { title: "Do I need an account with ZePhone?", content: "No. ZePhone is a softphone: you enter the server, the username and the password that your employer, PBX administrator or SIP provider gave you. We do not provide SIP accounts, phone numbers or calling credit, and there is nothing to sign up for with us." },
   { title: "Which servers does it work with?", content: "Any standard SIP server: Asterisk, FreeSWITCH, 3CX, a carrier or a hosted PBX. You choose the port and the transport (UDP, TCP or TLS), and you can connect several accounts at the same time." },
   { title: "Does it ring when the app is closed?", content: "ZePhone receives calls while it is running. On computers it can stay in the menu bar or the system tray when the window is closed, and start at login. On Android a small notification keeps it alive. On iPhone and iPad, incoming calls ring only while the app is open for now." },
@@ -24,7 +24,7 @@ export function Faq() {
           </Link>
         </div>
         <div className="border-t border-line px-3 py-8 sm:px-8 md:border-t-0 md:border-l md:py-16">
-          <Accordion items={items} defaultOpen={0} />
+          <Accordion items={faqItems} defaultOpen={0} />
         </div>
       </div>
     </Section>

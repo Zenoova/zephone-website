@@ -6,8 +6,11 @@ import { Detected } from "@/components/download/detected";
 import { PlatformIcon } from "@/components/site/icons";
 import { Section, SectionHeading } from "@/components/site/section";
 import { platformNames, platforms, type Platform } from "@/lib/device";
+import { pageMetadata, pages } from "@/lib/pages";
+import { JsonLd } from "@/components/site/json-ld";
+import { software, webPage } from "@/lib/jsonld";
 
-export const metadata: Metadata = { title: "Download", description: "Download ZePhone for macOS, Windows, Linux, iPhone, iPad, Android and Huawei." };
+export const metadata: Metadata = pageMetadata(pages.download);
 
 const ways: Record<Platform, string> = {
   macos: "Mac App Store, Homebrew, disk image",
@@ -21,6 +24,7 @@ const ways: Record<Platform, string> = {
 export default function DownloadPage() {
   return (
     <>
+      <JsonLd nodes={[...webPage(pages.download, { type: "CollectionPage", about: true }), software()]} />
       <Section crosses={false} className="border-t-0">
         <div className="halo pointer-events-none absolute inset-x-0 top-0 h-80" aria-hidden="true" />
         <div className="relative flex flex-col items-center gap-10 px-6 pt-20 pb-16 sm:px-12 md:pt-28">
