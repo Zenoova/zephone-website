@@ -81,6 +81,12 @@ application root: `repositories/zephone-website`.
 `NEXT_PUBLIC_*` values are inlined at build time, so they are exported in `.cpanel.yml` and not only set in "Setup Node.js App" (see
 `.env.example`).
 
+The build is webpack (`next build --webpack`), not Turbopack, which is the default of Next 16. The glibc of the host is older than 2.29, which
+the native SWC binary of Next needs, so Next falls back on its WebAssembly build, and Turbopack does not run on that ("Turbopack is not
+supported on this platform"). The CI runs the same build, so what is tested is what is deployed. Tailwind therefore goes through PostCSS
+(`postcss.config.mjs`) rather than the Turbopack-only loader; `next dev` still runs on Turbopack. The native binaries of Tailwind
+(`@tailwindcss/oxide`, `lightningcss`) need glibc 2.14 at most and load fine on that host.
+
 ## Logos of the servers
 
 The marquee "Works with the server you already have" (`src/components/landing/servers.tsx`) draws the logos of `public/logos/partners/`, all painted
