@@ -87,6 +87,15 @@ supported on this platform"). The CI runs the same build, so what is tested is w
 (`postcss.config.mjs`) rather than the Turbopack-only loader; `next dev` still runs on Turbopack. The native binaries of Tailwind
 (`@tailwindcss/oxide`, `lightningcss`) need glibc 2.14 at most and load fine on that host.
 
+The WebAssembly SWC has a bug with Cache Components: it writes a helper as an `import` in CommonJS files such as `next/og`, and webpack then
+stops on "Cannot get final name for export 'ImageResponse'". `scripts/wasm-swc-require-loader.cjs`, added in `next.config.ts`, writes that line
+as a `require` like the native SWC does, and does nothing where the native SWC runs. To reproduce the host's build on a machine that has the
+native SWC, start from a cold cache so that the loaders really run:
+
+```bash
+rm -rf .next/cache/webpack && NEXT_TEST_WASM=1 npm run build
+```
+
 ## Logos of the servers
 
 The marquee "Works with the server you already have" (`src/components/landing/servers.tsx`) draws the logos of `public/logos/partners/`, all painted
