@@ -1,8 +1,10 @@
 ---
 # cPanel Git Version Control deployment.
 #
-# Assumes the repository is cloned directly at the Node.js app's Application Root
-# (update DEPLOYPATH below if yours differs). NEXT_PUBLIC_* values are inlined by Next.js
+# The repository is cloned where cPanel puts it, in repositories/zephone-website, and that same
+# folder is the Node.js app's Application Root: the build runs in place, nothing is copied.
+# (If the root is somewhere else, change DEPLOYPATH and the nodevenv folder below, which is
+# named after the root.) NEXT_PUBLIC_* values are inlined by Next.js
 # at build time, not read at runtime, so they must be exported here rather than only set
 # in "Setup Node.js App": they are public values anyway (shipped to every browser), so
 # there is no secret to protect by keeping them out of this file.
@@ -13,7 +15,7 @@
 # created under nodevenv/, so there is no need to hardcode it. Passenger runs server.js.
 deployment:
   tasks:
-    - export DEPLOYPATH=/home2/sc1utou1720/zephone.zenoova.com/
-    - source /home2/sc1utou1720/nodevenv/zephone.zenoova.com/*/bin/activate && cd $DEPLOYPATH && npm ci && npm run build
+    - export DEPLOYPATH=/home2/sc1utou1720/repositories/zephone-website/
+    - source /home2/sc1utou1720/nodevenv/repositories/zephone-website/*/bin/activate && cd $DEPLOYPATH && npm ci && npm run build
     - /bin/mkdir -p $DEPLOYPATH/tmp
     - /bin/touch $DEPLOYPATH/tmp/restart.txt

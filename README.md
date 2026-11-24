@@ -68,13 +68,15 @@ node scripts/export-shots.mjs ../ZePhone/store-assets
 
 ## Deployment
 
-cPanel Git deployment (`.cpanel.yml`): a push to the repository installs the dependencies, builds, and restarts the application, which
-Passenger runs through `server.js` (`next start` is a CLI, not an entry point that Passenger can load).
+cPanel Git deployment (`.cpanel.yml`): deploying installs the dependencies, builds, and restarts the application, which Passenger runs
+through `server.js` (`next start` is a CLI, not an entry point that Passenger can load). The build runs in the clone itself, which is the
+application root: `repositories/zephone-website`.
 
-1. In cPanel, "Setup Node.js App": the application root and the application URL are `zephone.zenoova.com`, the startup file is `server.js`.
-2. In "Git Version Control", clone the repository at that application root. `DEPLOYPATH` and the `nodevenv` folder in `.cpanel.yml` must
-   match the application root (they are named after the domain, as for the other Zenoova applications).
-3. Deploy HEAD Commit. The first build takes a few minutes.
+1. In "Git Version Control", clone the repository (path `repositories/zephone-website`).
+2. In cPanel, "Setup Node.js App": the application root is `repositories/zephone-website`, the application URL is `zephone.zenoova.com`, the
+   startup file is `server.js`. cPanel names the `nodevenv` folder after the root, which is what `.cpanel.yml` activates; if the root is
+   anywhere else, change `DEPLOYPATH` and that folder in `.cpanel.yml`.
+3. For each release: "Update from Remote", then "Deploy HEAD Commit". The first build takes a few minutes.
 
 `NEXT_PUBLIC_*` values are inlined at build time, so they are exported in `.cpanel.yml` and not only set in "Setup Node.js App" (see
 `.env.example`).
