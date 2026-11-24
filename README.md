@@ -25,6 +25,21 @@ npm run lint && npm run typecheck && npm test && npm run build
 | Every way to install, per platform and distribution | `src/lib/channels.ts` |
 | The star count and the releases (GitHub API, cached for an hour) | `src/lib/github.ts` |
 | The text pages (privacy, terms, support, licences) | `content/*.md`, the legal notice in `src/app/legal/page.tsx` and `src/lib/legal.ts` |
+| The logos (the two rings of Zenoova, the two companions and the wordmark of ZePhone) | `public/logos/`, `src/components/site/logos.tsx` |
+| The title, description, cards and canonical URL of every page | `src/lib/pages.ts` |
+| The Open Graph and Twitter cards (`/og/<slug>`) | `src/app/og/[slug]/route.tsx`, `src/lib/og.tsx`, the blocks of `src/components/og/` |
+| The structured data (JSON-LD) | `src/lib/jsonld.ts`, `src/components/site/json-ld.tsx` |
+
+## Search and sharing
+
+- Every page gets its title, description, canonical URL and Open Graph and Twitter cards from one entry of `src/lib/pages.ts`, which the
+  sitemap and `/llms.txt` also read: add a page there and it appears everywhere.
+- The cards are the blocks of [ogimagecn](https://www.ogimagecn.com) (`npx shadcn@latest add https://ogimagecn.com/r/<block>.json`), changed
+  to the look of the site: Instrument Serif titles, the wordmark, neutral colours. Satori reads the fonts as WOFF files from
+  `src/assets/fonts/`. They are drawn at build time and again every hour, which keeps the changelog card current.
+- JSON-LD: the company and the website on every page; the application (with its version, once there is a release) and the questions of the
+  FAQ on the landing page; the application for each system on the download pages; a breadcrumb and the type of page on all of them.
+- The wordmark of ZePhone is the icon followed by `zephone` in Montserrat Light, outlined, at the spacing of the Zenoova and Kellis logos.
 
 ## Download pages
 
