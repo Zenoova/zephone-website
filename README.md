@@ -74,6 +74,20 @@ Passenger runs through `server.js` (`next start` is a CLI, not an entry point th
 `NEXT_PUBLIC_*` values are inlined at build time, so they are exported in `.cpanel.yml` and not only set in "Setup Node.js App" (see
 `.env.example`).
 
+## Logos of the servers
+
+The marquee "Works with the server you already have" (`src/components/landing/servers.tsx`) draws the logos of `public/logos/partners/`, all painted
+white by a CSS filter whatever their colours. To add one, drop its file there (a transparent PNG or an SVG) and add a line to `partners`; a
+partner with no file yet is shown as its name (`wintoz.fr` is: the site only redirects to a Discord server, so no logo could be taken from it).
+The marks without a wordmark (Asterisk, FRITZ!Box, Raspberry Pi, OVHcloud) come from [Simple Icons](https://simpleicons.org); the others from the
+sites of their owners and from Wikimedia Commons. Names and logos belong to their owners.
+
+## Changelog
+
+`/changelog` reads the `CHANGELOG.md` of the ZePhone repository live from `raw.githubusercontent.com` (the `stable` branch first, where the release
+workflow writes it, then `main`), kept for a minute. Every `## vX.Y.Z (date)` heading is a version. Until the file exists the page says the first
+version is on its way.
+
 ## Before it goes live
 
 - Fill in `src/lib/legal.ts` (address, registration number, host of the website): the legal notice shows only what is set.
