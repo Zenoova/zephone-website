@@ -11,7 +11,7 @@ export const site = {
   company: { name: "Zenoova", url: "https://zenoova.com" },
   /** The projects of the dropdown of the navbar (the current one first). */
   projects: [
-    { name: "ZePhone", href: "/", description: "SIP softphone for every device", logo: "/zephone-logo.svg" },
+    { name: "ZePhone", href: "/", description: "SIP softphone for every device", logo: "/logos/zephone-icon.svg" },
   ],
 } as const;
 

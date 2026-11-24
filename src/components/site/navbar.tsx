@@ -17,8 +17,8 @@ export async function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-(--nav) max-w-(--page) items-center gap-1 px-3 sm:px-5">
-        <a href={site.company.url} aria-label={`${site.company.name}`} className="grid size-9 place-items-center rounded-lg text-foreground transition-colors hover:bg-muted/60">
-          <ZenoovaMark />
+        <a href={site.company.url} aria-label={`${site.company.name}`} className="grid h-9 place-items-center rounded-lg px-2 text-foreground transition-colors hover:bg-muted/60">
+          <ZenoovaMark className="h-[1.15rem] w-auto" />
         </a>
         <span className="select-none text-xl font-light text-line-strong" aria-hidden="true">
           /
@@ -32,7 +32,9 @@ export async function Navbar() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1.5">
-          <GitHubStars repo={site.repo} stargazersCount={stars} />
+          <div className="hidden sm:block">
+            <GitHubStars repo={site.repo} stargazersCount={stars} />
+          </div>
           <DownloadButton size="sm" />
           <MobileMenu />
         </div>
