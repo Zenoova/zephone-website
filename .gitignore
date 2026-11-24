@@ -34,6 +34,11 @@ yarn-error.log*
 .env*
 !.env.example
 
+# cPanel and Passenger: the clone is also the application root on the host, so the restart file and
+# the log they write there must not make the working tree dirty (Deploy HEAD Commit needs a clean one)
+/tmp/
+stderr.log
+
 # vercel
 .vercel
 
