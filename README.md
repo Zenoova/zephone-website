@@ -21,7 +21,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 | The landing page (hero, features, bento, privacy, FAQ) | `src/components/landing/`, assembled in `src/app/page.tsx` |
 | The navbar (Zenoova mark, project switcher, links, GitHub stars, download button) | `src/components/site/navbar.tsx` |
 | The page frame of the rails and crosses (after harness.io) | `src/components/site/section.tsx`, the `rails`, `rule`, `hatch`, `dots` and `halo` utilities of `src/app/globals.css` |
-| The device detection and the download button that follows it | `src/lib/device.ts`, `src/lib/use-platform.ts`, `src/components/site/download-button.tsx` |
+| The device detection, the download button that follows it, and the download section | `src/lib/device.ts`, `src/lib/use-platform.ts`, `src/components/site/download-button.tsx`, `src/components/download/` |
 | Every way to install, per platform and distribution | `src/lib/channels.ts` |
 | The star count and the releases (GitHub API, cached for an hour) | `src/lib/github.ts` |
 | The text pages (privacy, terms, support, licences) | `content/*.md`, the legal notice in `src/app/legal/page.tsx` and `src/lib/legal.ts` |
@@ -43,14 +43,19 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Download pages
 
-`/download/<platform>` exists for `macos`, `ios`, `android`, `huawei`, `windows` and `linux`; the navbar and the hero send the visitor to the page of
-their device. Each channel is `live` or `soon`:
+The download section (`src/components/download/download-picker.tsx`) works as the install box of bun.com: a row of platforms, then under it a
+row of the ways to install on that platform (store, package manager, installer), and the command to copy or the button of the one that is
+picked. It is centred on the screen, and picking a platform swaps the content at once and the address with it.
 
-- channels fed by the GitHub releases (Homebrew, Scoop, the apt, dnf and pacman repositories, the installers, the APK) become live by
-  themselves when the first release of the `Zenoova/ZePhone` repository exists, and their direct links point at its assets;
-- the stores (App Store, Google Play, AppGallery, Galaxy Store, Aptoide, Microsoft Store) are switched by hand: set `live: true`
-  (and the URL, for the last three) in `stores` of `src/lib/channels.ts` when a listing is public. The page of the iPhone then redirects to
-  the App Store by itself;
+- `/download` opens on the device of the visitor; `/download/<platform>` (`macos`, `windows`, `linux`, `ios`, `android`, `huawei`) opens on that
+  platform, with its own title and metadata, and is what the navbar and the hero lead to. On an iPhone the page goes straight to the App Store
+  once its listing is public;
+- the direct links (disk image, installers, packages, AppImage, APK) are the assets of the **latest GitHub release**: read from the API,
+  refreshed every five minutes. Before the first release they point at the releases page;
+- every way to install is `live` or `soon` (`src/lib/channels.ts`). Those fed by the releases (Homebrew, Scoop, the apt, dnf and pacman
+  repositories, the installers, the APK) become live by themselves when the first release exists;
+- the stores (App Store, Google Play, AppGallery, Galaxy Store, Aptoide, Microsoft Store) are switched by hand: set `live: true` (and the URL,
+  for the last three) in `stores` of `src/lib/channels.ts` when a listing is public;
 - winget, Chocolatey, the AUR and Snap are `soon` in `channels.ts` until their first package is published: change their `state`.
 
 ## Pictures
