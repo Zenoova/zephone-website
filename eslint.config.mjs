@@ -15,6 +15,11 @@ const eslintConfig = defineConfig([
     // The CommonJS entry point of Passenger (cPanel).
     "server.js",
   ]),
+  {
+    // The Open Graph images are rendered by Satori, which only paints a plain <img>.
+    files: ["src/components/og/**"],
+    rules: { "@next/next/no-img-element": "off" },
+  },
 ]);
 
 export default eslintConfig;
