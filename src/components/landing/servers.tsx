@@ -7,8 +7,8 @@ import { Marquee } from "@/components/ui/marquee";
 // logos are all painted white on the dark page (a CSS filter), so that none of them shouts louder than the others. Product names and
 // logos belong to their owners.
 
-/** `h` is the height of the logo on the page, in px: set by eye, so that the wordmarks weigh the same. `colors` keeps its own colours. */
-type Logo = { src: string; width: number; height: number; h: number; colors?: boolean };
+/** `h` is the height of the logo on the page, in px: set by eye, so that the wordmarks weigh the same. */
+type Logo = { src: string; width: number; height: number; h: number };
 
 type Partner = { name: string; logo: Logo };
 
@@ -22,7 +22,7 @@ const partners: Partner[] = [
   { name: "bluur.me", logo: { src: "bluur.svg", width: 930, height: 231, h: 30 } },
   { name: "OpenSIPS", logo: { src: "opensips.png", width: 703, height: 165, h: 30 } },
   { name: "Wazo", logo: { src: "wazo.svg", width: 780, height: 230, h: 30 } },
-  { name: "wintoz.fr", logo: { src: "wintoz.png", width: 256, height: 256, h: 34, colors: true } },
+  { name: "wintoz.fr", logo: { src: "wintoz.svg", width: 108, height: 100, h: 32 } },
   { name: "Yeastar", logo: { src: "yeastar.svg", width: 380, height: 113, h: 30 } },
   { name: "Upcoop", logo: { src: "upcoop.svg", width: 1140, height: 279, h: 26 } },
   { name: "FRITZ!Box", logo: { src: "fritz.svg", width: 24, height: 24, h: 26 } },
@@ -40,7 +40,7 @@ function PartnerLogo({ partner }: { partner: Partner }) {
         width={logo.width}
         height={logo.height}
         style={{ height: logo.h, width: "auto" }}
-        className={logo.colors ? "max-w-none" : "max-w-none brightness-0 invert"}
+        className="max-w-none brightness-0 invert"
         unoptimized
       />
     </span>
