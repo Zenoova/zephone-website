@@ -78,7 +78,7 @@ Passenger runs through `server.js` (`next start` is a CLI, not an entry point th
 
 The marquee "Works with the server you already have" (`src/components/landing/servers.tsx`) draws the logos of `public/logos/partners/`, all painted
 white by a CSS filter whatever their colours. To add one, drop its file there (a transparent PNG or an SVG) and add a line to `partners`; a
-partner with no file yet is shown as its name (`wintoz.fr` is: the site only redirects to a Discord server, so no logo could be taken from it).
+logo that should keep its own colours (the icon of wintoz.fr, which is the one of its Discord server) takes `colors: true`.
 The marks without a wordmark (Asterisk, FRITZ!Box, Raspberry Pi, OVHcloud) come from [Simple Icons](https://simpleicons.org); the others from the
 sites of their owners and from Wikimedia Commons. Names and logos belong to their owners.
 

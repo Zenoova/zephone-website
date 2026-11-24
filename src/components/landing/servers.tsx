@@ -7,14 +7,13 @@ import { Marquee } from "@/components/ui/marquee";
 // logos are all painted white on the dark page (a CSS filter), so that none of them shouts louder than the others. Product names and
 // logos belong to their owners.
 
-/** `h` is the height of the logo on the page, in px: set by eye, so that the wordmarks weigh the same. */
-type Logo = { src: string; width: number; height: number; h: number };
+/** `h` is the height of the logo on the page, in px: set by eye, so that the wordmarks weigh the same. `colors` keeps its own colours. */
+type Logo = { src: string; width: number; height: number; h: number; colors?: boolean };
 
-/** A logo, a logo followed by its name (for the marks that have no wordmark), or just a name (until there is a logo). */
-type Partner = { name: string; logo?: Logo; label?: string };
+type Partner = { name: string; logo: Logo };
 
 const partners: Partner[] = [
-  { name: "Asterisk", logo: { src: "asterisk.svg", width: 24, height: 24, h: 28 }, label: "Asterisk" },
+  { name: "Asterisk", logo: { src: "asterisk.svg", width: 24, height: 24, h: 28 } },
   { name: "FreePBX", logo: { src: "freepbx.png", width: 500, height: 167, h: 34 } },
   { name: "3CX", logo: { src: "3cx.svg", width: 450, height: 164, h: 30 } },
   { name: "Zenoova", logo: { src: "zenoova.svg", width: 501, height: 107, h: 26 } },
@@ -23,30 +22,27 @@ const partners: Partner[] = [
   { name: "bluur.me", logo: { src: "bluur.svg", width: 930, height: 231, h: 30 } },
   { name: "OpenSIPS", logo: { src: "opensips.png", width: 703, height: 165, h: 30 } },
   { name: "Wazo", logo: { src: "wazo.svg", width: 780, height: 230, h: 30 } },
-  { name: "wintoz.fr", label: "wintoz.fr" },
+  { name: "wintoz.fr", logo: { src: "wintoz.png", width: 256, height: 256, h: 34, colors: true } },
   { name: "Yeastar", logo: { src: "yeastar.svg", width: 380, height: 113, h: 30 } },
   { name: "Upcoop", logo: { src: "upcoop.svg", width: 1140, height: 279, h: 26 } },
-  { name: "FRITZ!Box", logo: { src: "fritz.svg", width: 24, height: 24, h: 26 }, label: "FRITZ!Box" },
-  { name: "Raspberry Pi", logo: { src: "raspberrypi.svg", width: 24, height: 24, h: 30 }, label: "Raspberry Pi" },
-  { name: "OVHcloud", logo: { src: "ovh.svg", width: 24, height: 24, h: 26 }, label: "OVHcloud" },
+  { name: "FRITZ!Box", logo: { src: "fritz.svg", width: 24, height: 24, h: 26 } },
+  { name: "Raspberry Pi", logo: { src: "raspberrypi.svg", width: 24, height: 24, h: 30 } },
+  { name: "OVHcloud", logo: { src: "ovh.svg", width: 24, height: 24, h: 26 } },
 ];
 
 function PartnerLogo({ partner }: { partner: Partner }) {
-  const { name, logo, label } = partner;
+  const { name, logo } = partner;
   return (
-    <span className="flex items-center gap-2.5 whitespace-nowrap text-foreground opacity-55 transition-opacity duration-200 hover:opacity-100">
-      {logo ? (
-        <Image
-          src={`/logos/partners/${logo.src}`}
-          alt={label ? "" : name}
-          width={logo.width}
-          height={logo.height}
-          style={{ height: logo.h, width: "auto" }}
-          className="max-w-none brightness-0 invert"
-          unoptimized
-        />
-      ) : null}
-      {label ? <span className="text-xl font-semibold tracking-tight">{label}</span> : null}
+    <span className="flex items-center whitespace-nowrap text-foreground opacity-55 transition-opacity duration-200 hover:opacity-100">
+      <Image
+        src={`/logos/partners/${logo.src}`}
+        alt={name}
+        width={logo.width}
+        height={logo.height}
+        style={{ height: logo.h, width: "auto" }}
+        className={logo.colors ? "max-w-none" : "max-w-none brightness-0 invert"}
+        unoptimized
+      />
     </span>
   );
 }
@@ -62,10 +58,6 @@ export function Servers() {
             <PartnerLogo key={partner.name} partner={partner} />
           ))}
         </Marquee>
-        <p className="max-w-2xl px-6 text-center text-sm text-muted-foreground text-balance">
-          Any standard SIP server will do: your own PBX, a hosted one or a carrier, over UDP, TCP or TLS, with SRTP.
-          <span className="mt-1.5 block text-xs text-muted-foreground/70">Names and logos belong to their owners, and are shown only to say what ZePhone can register to.</span>
-        </p>
       </div>
     </Section>
   );
