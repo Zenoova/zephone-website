@@ -13,7 +13,8 @@ export function Cross({ className }: { className?: string }) {
 
 /**
  * A band of the page. Its top hairline runs edge to edge; the two rails of the column run through it, and a cross marks each
- * corner where they meet.
+ * corner where they meet. The crosses stick out of the column by half their size: when the window is as narrow as the column they
+ * would reach past the edge of the page and make it scroll sideways, so they are hidden then.
  */
 export function Section({ id, className, innerClassName, children, crosses = true }: { id?: string; className?: string; innerClassName?: string; children: ReactNode; crosses?: boolean }) {
   return (
@@ -21,8 +22,8 @@ export function Section({ id, className, innerClassName, children, crosses = tru
       <div className={cn("rails", innerClassName)}>
         {crosses ? (
           <>
-            <Cross className="-top-1.5 -left-1.5" />
-            <Cross className="-top-1.5 -right-1.5" />
+            <Cross className="-top-1.5 -left-1.5 max-[77rem]:hidden" />
+            <Cross className="-top-1.5 -right-1.5 max-[77rem]:hidden" />
           </>
         ) : null}
         {children}
