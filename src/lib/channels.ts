@@ -1,5 +1,5 @@
 import { assetUrl, type Release } from "@/lib/github";
-import type { Platform } from "@/lib/device";
+import { platforms, type Platform } from "@/lib/device";
 import { site } from "@/lib/site";
 
 /** One thing to do on a download page: open a link, or run a command. */
@@ -12,6 +12,8 @@ export type ChannelKind = "store" | "manager" | "direct";
 export type Channel = {
   id: string;
   name: string;
+  /** What the tab says, when the name is too long for it. */
+  short?: string;
   kind: ChannelKind;
   summary: string;
   /** `soon`: shown, but not offered yet (the store listing or the repository does not exist yet). */
@@ -77,6 +79,7 @@ export function platformPage(platform: Platform, release: Release | undefined): 
               fromRelease(release, {
                 id: "dmg",
                 name: "Disk image (.dmg)",
+                short: ".dmg",
                 kind: "direct",
                 summary: "Signed with a Developer ID and notarized by Apple.",
                 actions: [direct(release, "Apple silicon (.dmg)", /_aarch64\.dmg$/), direct(release, "Intel (.dmg)", /_x64\.dmg$/)],
@@ -131,6 +134,7 @@ export function platformPage(platform: Platform, release: Release | undefined): 
               fromRelease(release, {
                 id: "apt",
                 name: "apt repository",
+                short: "apt",
                 kind: "manager",
                 summary: "Updates with the rest of the system.",
                 actions: [
@@ -147,6 +151,7 @@ export function platformPage(platform: Platform, release: Release | undefined): 
               fromRelease(release, {
                 id: "deb",
                 name: "Package (.deb)",
+                short: ".deb",
                 kind: "direct",
                 summary: "Install it once, without the repository.",
                 actions: [direct(release, "x86_64 (.deb)", /_amd64\.deb$/), direct(release, "arm64 (.deb)", /_arm64\.deb$/)],
@@ -161,6 +166,7 @@ export function platformPage(platform: Platform, release: Release | undefined): 
               fromRelease(release, {
                 id: "dnf",
                 name: "dnf repository",
+                short: "dnf",
                 kind: "manager",
                 summary: "Updates with the rest of the system.",
                 actions: [{ type: "command", lines: ["sudo curl -fsSL https://zenoova.github.io/ZePhone/zephone.repo -o /etc/yum.repos.d/zephone.repo", "sudo dnf install ze-phone"] }],
@@ -168,6 +174,7 @@ export function platformPage(platform: Platform, release: Release | undefined): 
               fromRelease(release, {
                 id: "rpm",
                 name: "Package (.rpm)",
+                short: ".rpm",
                 kind: "direct",
                 summary: "Install it once, without the repository.",
                 actions: [direct(release, "x86_64 (.rpm)", /\.x86_64\.rpm$/), direct(release, "aarch64 (.rpm)", /\.aarch64\.rpm$/)],
@@ -183,6 +190,7 @@ export function platformPage(platform: Platform, release: Release | undefined): 
               fromRelease(release, {
                 id: "pacman",
                 name: "pacman repository",
+                short: "pacman",
                 kind: "manager",
                 summary: "Our own signed repository, for `pacman -Syu`.",
                 actions: [
@@ -276,6 +284,11 @@ export function platformPage(platform: Platform, release: Release | undefined): 
         ],
       };
   }
+}
+
+/** Every platform page, for the picker of the download section: the links of the direct downloads come from the assets of the release. */
+export function allPlatformPages(release: Release | undefined): Record<Platform, PlatformPage> {
+  return Object.fromEntries(platforms.map((platform) => [platform, platformPage(platform, release)])) as Record<Platform, PlatformPage>;
 }
 
 export const releasesPage = releases;
