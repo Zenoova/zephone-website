@@ -1,0 +1,19 @@
+---
+# cPanel Git Version Control deployment.
+#
+# Assumes the repository is cloned directly at the Node.js app's Application Root
+# (update DEPLOYPATH below if yours differs). NEXT_PUBLIC_* values are inlined by Next.js
+# at build time, not read at runtime, so they must be exported here rather than only set
+# in "Setup Node.js App": they are public values anyway (shipped to every browser), so
+# there is no secret to protect by keeping them out of this file.
+# NEXT_PUBLIC_SITE_URL (the public origin: canonical URLs, sitemap, JSON-LD, Open Graph) is
+# inlined the same way; leave it unset to use the default of src/lib/site.ts.
+#
+# The Node.js version is auto-detected from whatever version folder "Setup Node.js App"
+# created under nodevenv/, so there is no need to hardcode it. Passenger runs server.js.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home2/sc1utou1720/zephone.zenoova.com/
+    - source /home2/sc1utou1720/nodevenv/zephone.zenoova.com/*/bin/activate && cd $DEPLOYPATH && npm ci && npm run build
+    - /bin/mkdir -p $DEPLOYPATH/tmp
+    - /bin/touch $DEPLOYPATH/tmp/restart.txt

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The CommonJS entry point of Passenger (cPanel).
+    "server.js",
   ]),
 ]);
 

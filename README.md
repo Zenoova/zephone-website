@@ -46,8 +46,20 @@ The screens come from the `store-assets` of the ZePhone repository (real screens
 node scripts/export-shots.mjs ../ZePhone/store-assets
 ```
 
+## Deployment
+
+cPanel Git deployment (`.cpanel.yml`): a push to the repository installs the dependencies, builds, and restarts the application, which
+Passenger runs through `server.js` (`next start` is a CLI, not an entry point that Passenger can load).
+
+1. In cPanel, "Setup Node.js App": the application root and the application URL are `zephone.zenoova.com`, the startup file is `server.js`.
+2. In "Git Version Control", clone the repository at that application root. `DEPLOYPATH` and the `nodevenv` folder in `.cpanel.yml` must
+   match the application root (they are named after the domain, as for the other Zenoova applications).
+3. Deploy HEAD Commit. The first build takes a few minutes.
+
+`NEXT_PUBLIC_*` values are inlined at build time, so they are exported in `.cpanel.yml` and not only set in "Setup Node.js App" (see
+`.env.example`).
+
 ## Before it goes live
 
 - Fill in `src/lib/legal.ts` (address, registration number, host of the website): the legal notice shows only what is set.
-- The Zenoova mark in `src/components/site/logos.tsx` is a stand-in: replace it with the real logo.
-- Host it where Next.js runs (Vercel, or any Node host) and point `zephone.zenoova.com` at it. The store listings use `/privacy` and `/support`.
+- Point `zephone.zenoova.com` at the application. The store listings use `/privacy` and `/support`.
