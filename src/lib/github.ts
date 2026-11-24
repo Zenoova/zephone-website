@@ -25,10 +25,13 @@ export async function getStars(): Promise<number | null> {
   }
 }
 
-/** The published releases, newest first, kept for an hour. Empty before the first release. */
+/**
+ * The published releases, newest first, kept for five minutes: the download links point at the assets of the latest one, so a new release
+ * reaches the page quickly (the GitHub API allows 60 requests an hour without a token). Empty before the first release.
+ */
 export async function getReleases(): Promise<Release[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
   try {
     const res = await fetch(`https://api.github.com/repos/${site.repo}/releases?per_page=30`, { headers: headers() });
     if (!res.ok) return [];
