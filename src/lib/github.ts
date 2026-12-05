@@ -1,5 +1,3 @@
-import { cacheLife } from "next/cache";
-
 import { site } from "@/lib/site";
 
 export type ReleaseAsset = { name: string; url: string; size: number };
@@ -13,8 +11,6 @@ const headers = (): HeadersInit => ({
 
 /** The stars of the repository, kept for an hour. `null` when GitHub does not answer: the counter then just hides its number. */
 export async function getStars(): Promise<number | null> {
-  "use cache";
-  cacheLife("hours");
   try {
     const res = await fetch(`https://api.github.com/repos/${site.repo}`, { headers: headers() });
     if (!res.ok) return null;
@@ -30,8 +26,6 @@ export async function getStars(): Promise<number | null> {
  * reaches the page quickly (the GitHub API allows 60 requests an hour without a token). Empty before the first release.
  */
 export async function getReleases(): Promise<Release[]> {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
   try {
     const res = await fetch(`https://api.github.com/repos/${site.repo}/releases?per_page=30`, { headers: headers() });
     if (!res.ok) return [];

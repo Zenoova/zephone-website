@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import type { ReactElement } from "react";
 
 import { Changelog } from "@/components/og/changelog";
@@ -10,11 +9,14 @@ import { logoDataUri, renderCard } from "@/lib/og";
 import { ogPage, ogSlugs } from "@/lib/pages";
 import { site } from "@/lib/site";
 
-// The cards of the Open Graph and Twitter previews: `/og/<slug>`, one per page (see `lib/pages.ts`), drawn at build time.
+// The cards of the Open Graph and Twitter previews: `/og/<slug>.png`, one per page (see `lib/pages.ts`), drawn at build time.
 
 export function generateStaticParams() {
-  return ogSlugs.map((slug) => ({ slug }));
+  return ogSlugs.map((slug) => ({ slug: `${slug}.png` }));
 }
+
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
 const fallbackItems = ["Every version of ZePhone, with its notes", "Signed builds for every platform", "Straight from the GitHub releases"];
 
@@ -36,13 +38,8 @@ function highlights(body: string): string[] {
   return first ? [shorten(clean(first))] : fallbackItems;
 }
 
-/**
- * The PNG of a card. Cached, so that it is drawn at build time (reading the fonts is a file access, which would otherwise defer the route to
- * request time), and again every hour or so, which keeps the version and the notes of the changelog card current.
- */
+/** The PNG of a card, drawn when the site is built. */
 async function card(slug: string): Promise<Uint8Array> {
-  "use cache";
-  cacheLife("hours");
 
   const { card } = ogPage(slug)!;
   const wordmark = await logoDataUri("zephone-wordmark");
@@ -63,10 +60,7 @@ async function card(slug: string): Promise<Uint8Array> {
 }
 
 export async function GET(_request: Request, ctx: RouteContext<"/og/[slug]">) {
-  const { slug } = await ctx.params;
-  // Checked before the cache, so that a made-up slug never becomes a key of it.
+  const slug = (await ctx.params).slug.replace(/\.png$/, "");
   if (!ogPage(slug)) return new Response("Not found", { status: 404 });
-  return new Response(Buffer.from(await card(slug)), {
-    headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" },
-  });
+  return new Response(Buffer.from(await card(slug)), { headers: { "Content-Type": "image/png" } });
 }

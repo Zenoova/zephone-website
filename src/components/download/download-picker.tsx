@@ -61,7 +61,7 @@ export function DownloadPicker({ pages, initial }: { pages: Record<Platform, Pla
 
   function choose(next: string) {
     setChosen(next as Platform);
-    window.history.replaceState(null, "", `/download/${next}`);
+    window.history.replaceState(null, "", `/download/${next}/`);
   }
 
   return (

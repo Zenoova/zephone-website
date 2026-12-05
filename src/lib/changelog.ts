@@ -1,5 +1,3 @@
-import { cacheLife } from "next/cache";
-
 import { parseChangelog, type ChangelogEntry } from "@/lib/changelog-parse";
 import { site } from "@/lib/site";
 
@@ -18,8 +16,6 @@ export const changelogUrl = (branch = branches[0]) => `${site.repoUrl}/blob/${br
  * five). Empty before the first release, or when GitHub does not answer: the page then says the first version is on its way.
  */
 export async function getChangelog(): Promise<ChangelogEntry[]> {
-  "use cache";
-  cacheLife("minutes");
   for (const branch of branches) {
     try {
       const res = await fetch(`https://raw.githubusercontent.com/${site.repo}/${branch}/CHANGELOG.md`);

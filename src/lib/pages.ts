@@ -84,12 +84,21 @@ export function platformPageInfo(platform: Platform): PageInfo {
 
 const all: PageInfo[] = [...Object.values<PageInfo>(pages), ...platforms.map(platformPageInfo)];
 
-/** Every page of the site: the sitemap lists them, and each one has a card at `/og/<slug>`. */
+/** Every page of the site: the sitemap lists them, and each one has a card at `/og/<slug>.png`. */
 export const allPages = all;
 
 export const ogSlugs = all.map((p) => p.slug);
 
 export const ogPage = (slug: string): PageInfo | undefined => all.find((p) => p.slug === slug);
+
+/** The card of a page. It is a file with an extension, so that a static host serves it as a picture. */
+export const ogImage = (slug: string) => `/og/${slug}.png`;
+
+/** The public address of a path. Pages end with a slash, as the static files are served; files do not. */
+export function address(path: string): string {
+  const isPage = path !== "/" && !path.includes(".");
+  return new URL(isPage ? `${path}/` : path, site.url).toString();
+}
 
 /** The size of the cards. */
 export const ogSize = { width: 1200, height: 630 } as const;
@@ -99,7 +108,7 @@ export function pageMetadata(info: PageInfo): Metadata {
   const isHome = info.path === "/";
   const full = isHome ? info.title : `${info.title} · ${site.name}`;
   const alt = info.card.kind === "home" ? `${site.name}: ${info.card.description}` : info.card.title.includes(site.name) ? info.card.title : `${info.card.title} · ${site.name}`;
-  const image = { url: `/og/${info.slug}`, ...ogSize, alt };
+  const image = { url: ogImage(info.slug), ...ogSize, alt };
   return {
     title: isHome ? { absolute: info.title } : info.title,
     description: info.description,

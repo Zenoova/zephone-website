@@ -1,10 +1,13 @@
-import { pages, platformPageInfo } from "@/lib/pages";
+import { address, pages, platformPageInfo } from "@/lib/pages";
 import { platforms } from "@/lib/device";
 import { site } from "@/lib/site";
 
 // A summary of the site for the language models that read it (https://llmstxt.org), in Markdown: what ZePhone is, and where to read more.
 
-const link = (title: string, path: string, note: string) => `- [${title}](${new URL(path, site.url)}): ${note}`;
+const link = (title: string, path: string, note: string) => `- [${title}](${address(path)}): ${note}`;
+
+// Written once, when the site is built.
+export const dynamic = "force-static";
 
 export function GET() {
   const body = [

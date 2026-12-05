@@ -1,13 +1,11 @@
 import { platformNames, type Platform } from "@/lib/device";
-import type { PageInfo } from "@/lib/pages";
+import { address as abs, ogImage, type PageInfo } from "@/lib/pages";
 import { site } from "@/lib/site";
 
 // The structured data (JSON-LD, schema.org) of the site. The nodes have stable `@id`s, so that the page, the website, the application and
 // the company refer to each other, and a search engine reads them as one graph.
 
 export type JsonLdNode = Record<string, unknown>;
-
-const abs = (path: string) => new URL(path, site.url).toString();
 
 export const ids = {
   organization: `${site.company.url}/#organization`,
@@ -63,7 +61,7 @@ export function software({ version, platform }: { version?: string; platform?: P
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
     featureList,
     screenshot: screenshots.map(abs),
-    image: abs("/og/home"),
+    image: abs(ogImage("home")),
     sameAs: [site.repoUrl],
     publisher: { "@id": ids.organization },
     author: { "@id": ids.organization },
@@ -102,7 +100,7 @@ export function webPage(info: PageInfo, { type = "WebPage", parent, about }: { t
       isPartOf: { "@id": ids.website },
       publisher: { "@id": ids.organization },
       breadcrumb: { "@id": `${abs(info.path)}#breadcrumb` },
-      primaryImageOfPage: { "@type": "ImageObject", url: abs(`/og/${info.slug}`), width: 1200, height: 630 },
+      primaryImageOfPage: { "@type": "ImageObject", url: abs(ogImage(info.slug)), width: 1200, height: 630 },
       ...(about ? { about: { "@id": ids.software } } : {}),
     },
     breadcrumb(info, parent),
