@@ -6,4 +6,5 @@ export const publisher: { name: string; owner: string; email: string; address?: 
   name: "Zenoova",
   owner: "Kellis Le Louer",
   email: "kellis@zenoova.com",
+  host: { name: "GitHub, Inc.", address: "88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States", website: "https://pages.github.com" },
 };

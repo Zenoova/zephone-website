@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata(pages.privacy);
 
 export default async function Page() {
   return (
-    <DocumentPage page={pages.privacy} updated="November 23, 2026">
+    <DocumentPage page={pages.privacy} updated="December 5, 2026">
       <Markdown>{await readContent("privacy")}</Markdown>
     </DocumentPage>
   );

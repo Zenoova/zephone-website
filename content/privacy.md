@@ -61,7 +61,7 @@ A random number created on first use that tells installations apart (for example
 
 ## This website
 
-This website sets no cookies and has no analytics or advertising trackers. Like any web server, its host receives the IP address and the technical details of each request in its logs. The star count and the releases shown on the site are read from GitHub by our server: nothing about you is sent to GitHub. The download links lead to GitHub, to the stores and to package repositories, which have their own policies.
+This website sets no cookies and has no analytics or advertising trackers. It is hosted on GitHub Pages: like any web host, GitHub receives the IP address and the technical details of each request. To show the star count, the releases, the changelog and the list of Zenoova projects, your browser also asks GitHub for them, and keeps some of the answers in the tab for a few minutes. The download links lead to GitHub, to the stores and to package repositories, which have their own policies.
 
 ## What we do not do
 

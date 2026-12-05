@@ -18,7 +18,7 @@ export default function LegalNotice() {
     ["Host of the website", publisher.host ? [publisher.host.name, publisher.host.address, publisher.host.website].filter(Boolean).join(", ") : undefined],
   ];
   return (
-    <DocumentPage page={pages.legal} updated="November 23, 2026">
+    <DocumentPage page={pages.legal} updated="December 5, 2026">
       <h1 className="mb-6 font-serif text-4xl tracking-tight sm:text-5xl">Legal notice</h1>
       <p className="my-4 leading-relaxed text-foreground/80">
         This website, <a className="text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground" href={site.url}>{site.url.replace("https://", "")}</a>, and the ZePhone application are published by {publisher.name}.
