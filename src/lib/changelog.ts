@@ -12,18 +12,19 @@ const branches = ["stable", "main"];
 export const changelogUrl = (branch = branches[0]) => `${site.repoUrl}/blob/${branch}/CHANGELOG.md`;
 
 /**
- * The versions of the changelog, newest first, read live from the raw file and kept for a minute (GitHub itself serves it from a cache of
- * five). Empty before the first release, or when GitHub does not answer: the page then says the first version is on its way.
+ * The versions of the changelog, newest first, from the raw file (GitHub serves it from a cache of five minutes). Empty before the
+ * first release, `null` when GitHub does not answer.
  */
-export async function getChangelog(): Promise<ChangelogEntry[]> {
+export async function fetchChangelog(): Promise<ChangelogEntry[] | null> {
   for (const branch of branches) {
     try {
       const res = await fetch(`https://raw.githubusercontent.com/${site.repo}/${branch}/CHANGELOG.md`);
-      if (!res.ok) continue;
+      if (res.status === 404) continue;
+      if (!res.ok) return null;
       const entries = parseChangelog(await res.text());
       if (entries.length > 0) return entries;
     } catch {
-      /* try the next branch */
+      return null;
     }
   }
   return [];

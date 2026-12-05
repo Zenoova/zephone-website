@@ -1,11 +1,11 @@
 import Link from "next/link";
 
-import { GitHubStars } from "@/components/github-stars";
 import { DownloadButton } from "@/components/site/download-button";
+import { LiveStars } from "@/components/site/live-stars";
 import { ZenoovaMark } from "@/components/site/logos";
 import { MobileMenu } from "@/components/site/mobile-menu";
 import { ProjectSwitcher } from "@/components/site/project-switcher";
-import { getStars } from "@/lib/github";
+import { fetchStars } from "@/lib/github";
 import { nav, site } from "@/lib/site";
 
 /**
@@ -13,7 +13,7 @@ import { nav, site } from "@/lib/site";
  * of the repository and the download button of the visitor's device.
  */
 export async function Navbar() {
-  const stars = await getStars();
+  const stars = await fetchStars();
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-(--nav) max-w-(--page) items-center gap-1 px-3 sm:px-5">
@@ -33,7 +33,7 @@ export async function Navbar() {
         </nav>
         <div className="ml-auto flex items-center gap-1.5">
           <div className="hidden sm:block">
-            <GitHubStars repo={site.repo} stargazersCount={stars} />
+            <LiveStars initial={stars} />
           </div>
           <DownloadButton size="sm" />
           <MobileMenu />

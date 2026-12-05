@@ -6,8 +6,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/arc/tabs/
 import { ChannelPanel } from "@/components/download/channel-panel";
 import { PlatformIcon } from "@/components/site/icons";
 import { Section } from "@/components/site/section";
-import type { Channel, Group, PlatformPage } from "@/lib/channels";
+import { allPlatformPages, type Channel, type Group, type PlatformPage } from "@/lib/channels";
 import { platformNames, type Platform } from "@/lib/device";
+import { fetchReleases, latestRelease, type Release } from "@/lib/github";
+import { useLive } from "@/lib/use-live";
 import { usePlatform } from "@/lib/use-platform";
 
 // The way to install ZePhone, as on bun.com: the platforms in a row of tabs, then under them the ways to install it on that platform in a
@@ -26,12 +28,13 @@ function methodsOf(page: PlatformPage): Method[] {
 
 function Methods({ page }: { page: PlatformPage }) {
   const methods = methodsOf(page);
+  const [picked, setPicked] = useState<string | null>(null);
   // Open on the first way that works today. Before the first release none does: it opens on the first one that is not a store listing (a
   // command to see, rather than a "coming soon").
   const first = methods.find((method) => method.channel.state === "live") ?? methods.find((method) => method.channel.kind !== "store") ?? methods[0];
   if (methods.length === 1) return <ChannelPanel channel={first.channel} />;
   return (
-    <Tabs defaultValue={first.channel.id} className="flex w-full flex-col items-center gap-8">
+    <Tabs value={picked ?? first.channel.id} onValueChange={setPicked} className="flex w-full flex-col items-center gap-8">
       <TabsList aria-label={`Ways to install on ${platformNames[page.platform]}`}>
         {methods.map(({ channel }) => (
           <TabsTrigger key={channel.id} value={channel.id}>
@@ -51,9 +54,10 @@ function Methods({ page }: { page: PlatformPage }) {
 /**
  * The download section. `initial` is the platform of a platform page (`/download/linux`): it is open on it, with its title as the heading.
  * On `/download` it opens on the device of the visitor. Picking another platform swaps the content at once and the address with it, so that
- * the page can be shared.
+ * the page can be shared. `releases` are those the site was built with: the links of the direct downloads follow the ones of GitHub.
  */
-export function DownloadPicker({ pages, initial }: { pages: Record<Platform, PlatformPage>; initial?: Platform }) {
+export function DownloadPicker({ releases, initial }: { releases: Release[]; initial?: Platform }) {
+  const pages = allPlatformPages(latestRelease(useLive("zephone:releases", fetchReleases, releases)));
   const detected = usePlatform();
   const [chosen, setChosen] = useState<Platform | null>(null);
   const platform = chosen ?? initial ?? detected ?? "macos";
@@ -87,7 +91,7 @@ export function DownloadPicker({ pages, initial }: { pages: Record<Platform, Pla
             ))}
           </TabsList>
           <TabsContent value={platform} className="w-full">
-            <Methods page={page} />
+            <Methods key={platform} page={page} />
           </TabsContent>
         </Tabs>
       </div>

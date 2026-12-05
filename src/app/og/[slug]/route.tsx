@@ -4,7 +4,7 @@ import { Changelog } from "@/components/og/changelog";
 import { Logo } from "@/components/og/logo";
 import { ShadcnRegistry6 } from "@/components/og/shadcn-registry-6";
 import { Simple } from "@/components/og/simple";
-import { getChangelog } from "@/lib/changelog";
+import { fetchChangelog } from "@/lib/changelog";
 import { logoDataUri, renderCard } from "@/lib/og";
 import { ogPage, ogSlugs } from "@/lib/pages";
 import { site } from "@/lib/site";
@@ -47,7 +47,7 @@ async function card(slug: string): Promise<Uint8Array> {
   if (card.kind === "home") {
     element = <Logo background="#09090b" brand={site.name} tagline={card.description} wordmark={wordmark} />;
   } else if (card.kind === "changelog") {
-    const [latest] = await getChangelog();
+    const [latest] = (await fetchChangelog()) ?? [];
     const date = latest?.date ? new Date(latest.date).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }) : "";
     element = <Changelog brand={site.name} date={date} items={latest ? highlights(latest.body) : fallbackItems} title={card.title} version={latest?.tag ?? "Releases"} wordmark={wordmark} />;
   } else if (card.kind === "simple") {

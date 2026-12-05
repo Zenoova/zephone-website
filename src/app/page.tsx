@@ -10,14 +10,13 @@ import { PrivateByDesign } from "@/components/landing/private";
 import { Servers } from "@/components/landing/servers";
 import { JsonLd } from "@/components/site/json-ld";
 import { faqPage, software, webPage } from "@/lib/jsonld";
-import { getReleases } from "@/lib/github";
+import { fetchReleases, latestRelease } from "@/lib/github";
 import { pageMetadata, pages } from "@/lib/pages";
 
 export const metadata: Metadata = pageMetadata(pages.home);
 
 export default async function Home() {
-  const releases = await getReleases();
-  const release = releases.find((r) => !r.prerelease) ?? releases[0];
+  const release = latestRelease((await fetchReleases()) ?? []);
   return (
     <>
       <JsonLd nodes={[...webPage(pages.home, { about: true }), software({ version: release?.tag.replace(/^v/, "") }), faqPage(faqItems)]} />
