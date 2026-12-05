@@ -9,10 +9,10 @@ export const site = {
   repoUrl: "https://github.com/Zenoova/ZePhone",
   email: "kellis@zenoova.com",
   company: { name: "Zenoova", url: "https://zenoova.com" },
-  /** The projects of the dropdown of the navbar (the current one first). */
-  projects: [
-    { name: "ZePhone", href: "/", description: "SIP softphone for every device", logo: "/logos/zephone-icon.svg" },
-  ],
+  /** The id of this project in the list of the Zenoova projects. */
+  projectId: "zephone",
+  /** That list, shared by the sites of Zenoova and read by the browser: https://github.com/Zenoova/zenoova */
+  projectsUrl: process.env.NEXT_PUBLIC_PROJECTS_URL ?? "https://zenoova.github.io/zenoova/database/projects.json",
 } as const;
 
 export const nav = [
