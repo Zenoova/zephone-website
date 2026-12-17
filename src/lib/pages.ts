@@ -21,8 +21,8 @@ export const pages = {
     slug: "download",
     path: "/download",
     title: "Download",
-    description: "Download ZePhone for macOS, Windows, Linux, iPhone, iPad, Android and Huawei.",
-    card: { kind: "simple", label: "Download", title: "ZePhone on every device", description: "macOS, Windows, Linux, iPhone, iPad, Android and Huawei: stores, package managers and direct downloads." },
+    description: "Download ZePhone for macOS, Windows, Linux, iPhone, iPad and Android.",
+    card: { kind: "simple", label: "Download", title: "ZePhone on every device", description: "macOS, Windows, Linux, iPhone, iPad and Android: the stores and direct downloads." },
   },
   changelog: {
     slug: "changelog",
@@ -78,7 +78,7 @@ export function platformPageInfo(platform: Platform): PageInfo {
     path: `/download/${platform}`,
     title: `Download for ${name}`,
     description: `Every way to install ZePhone on ${name}, with the commands to run.`,
-    card: { kind: "simple", label: "Download", title: `ZePhone for ${name}`, description: `Every way to install ZePhone on ${name}: stores, package managers and direct downloads.` },
+    card: { kind: "simple", label: "Download", title: `ZePhone for ${name}`, description: `Every way to install ZePhone on ${name}: the stores and direct downloads.` },
   };
 }
 

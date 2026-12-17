@@ -15,14 +15,14 @@ const ua = {
   linux: "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:127.0) Gecko/20100101 Firefox/127.0",
 };
 
-test("tells the six platforms apart", () => {
+test("tells the platforms apart; a Huawei phone is an Android phone", () => {
   assert.equal(detectPlatform({ userAgent: ua.mac, maxTouchPoints: 0 }), "macos");
   assert.equal(detectPlatform({ userAgent: ua.iphone }), "ios");
   assert.equal(detectPlatform({ userAgent: ua.ipad }), "ios");
   assert.equal(detectPlatform({ userAgent: ua.android }), "android");
   assert.equal(detectPlatform({ userAgent: ua.samsung }), "android");
-  assert.equal(detectPlatform({ userAgent: ua.huawei }), "huawei");
-  assert.equal(detectPlatform({ userAgent: ua.harmony }), "huawei");
+  assert.equal(detectPlatform({ userAgent: ua.huawei }), "android");
+  assert.equal(detectPlatform({ userAgent: ua.harmony }), "android");
   assert.equal(detectPlatform({ userAgent: ua.windows }), "windows");
   assert.equal(detectPlatform({ userAgent: ua.linux }), "linux");
 });

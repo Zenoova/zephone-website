@@ -15,7 +15,7 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
-    "ZePhone is a free SIP softphone with a real SIP stack (the open-source Baresip engine) for macOS, Windows, Linux, iPhone, iPad, Android and Huawei. It connects to any standard SIP server (Asterisk, FreeSWITCH, 3CX, a carrier or a hosted PBX); it does not provide SIP accounts or phone numbers. Calls, recordings, contacts and history stay on the device.",
+    "ZePhone is a free SIP softphone with a real SIP stack (the open-source Baresip engine) for macOS, Windows, Linux, iPhone, iPad and Android. It connects to any standard SIP server (Asterisk, FreeSWITCH, 3CX, a carrier or a hosted PBX); it does not provide SIP accounts or phone numbers. Calls, recordings, contacts and history stay on the device.",
     "",
     "## Pages",
     "",

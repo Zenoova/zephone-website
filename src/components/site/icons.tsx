@@ -1,19 +1,13 @@
 import {
   siAndroid,
   siApple,
-  siArchlinux,
-  siChocolatey,
   siDebian,
   siFedora,
   siGithub,
   siGoogleplay,
-  siHomebrew,
-  siHuawei,
   siLinux,
   siNixos,
   siOpensuse,
-  siSamsung,
-  siSnapcraft,
   siUbuntu,
 } from "simple-icons";
 
@@ -22,19 +16,13 @@ import type { Platform } from "@/lib/device";
 const brands = {
   apple: siApple,
   android: siAndroid,
-  archlinux: siArchlinux,
-  chocolatey: siChocolatey,
   debian: siDebian,
   fedora: siFedora,
   github: siGithub,
   googleplay: siGoogleplay,
-  homebrew: siHomebrew,
-  huawei: siHuawei,
   linux: siLinux,
   nixos: siNixos,
   opensuse: siOpensuse,
-  samsung: siSamsung,
-  snapcraft: siSnapcraft,
   ubuntu: siUbuntu,
 } as const;
 
@@ -56,7 +44,7 @@ export function Brand({ name, className = "size-4" }: { name: BrandName; classNa
   );
 }
 
-const byPlatform: Record<Platform, BrandName> = { macos: "apple", ios: "apple", android: "android", huawei: "huawei", windows: "windows", linux: "linux" };
+const byPlatform: Record<Platform, BrandName> = { macos: "apple", ios: "apple", android: "android", windows: "windows", linux: "linux" };
 
 export function PlatformIcon({ platform, className }: { platform: Platform; className?: string }) {
   return <Brand name={byPlatform[platform]} className={className} />;

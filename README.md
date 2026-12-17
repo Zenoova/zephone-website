@@ -45,19 +45,18 @@ npm run lint && npm run typecheck && npm test && npm run build
 ## Download pages
 
 The download section (`src/components/download/download-picker.tsx`) works as the install box of bun.com: a row of platforms, then under it a
-row of the ways to install on that platform (store, package manager, installer), and the command to copy or the button of the one that is
+row of the ways to install on that platform (store, installer), and the command to copy or the button of the one that is
 picked. It is centred on the screen, and picking a platform swaps the content at once and the address with it.
 
-- `/download` opens on the device of the visitor; `/download/<platform>` (`macos`, `windows`, `linux`, `ios`, `android`, `huawei`) opens on that
+- `/download` opens on the device of the visitor; `/download/<platform>` (`macos`, `windows`, `linux`, `ios`, `android`) opens on that
   platform, with its own title and metadata, and is what the navbar and the hero lead to. On an iPhone the page goes straight to the App Store
   once its listing is public;
 - the direct links (disk image, installers, packages, AppImage, APK) are the assets of the **latest GitHub release**: read from the API
   by the browser of the visitor. Before the first release they point at the releases page;
-- every way to install is `live` or `soon` (`src/lib/channels.ts`). Those fed by the releases (Homebrew, Scoop, the apt, dnf and pacman
-  repositories, the installers, the APK) become live by themselves when the first release exists;
-- the stores (App Store, Google Play, AppGallery, Galaxy Store, Aptoide, Microsoft Store) are switched by hand: set `live: true` (and the URL,
-  for the last three) in `stores` of `src/lib/channels.ts` when a listing is public;
-- winget, Chocolatey, the AUR and Snap are `soon` in `channels.ts` until their first package is published: change their `state`.
+- every way to install is `live` or `soon` (`src/lib/channels.ts`). Those fed by the releases (the installers, the packages, the AppImage,
+  the APK) become live by themselves when the first release exists;
+- the stores (App Store, Mac App Store, Google Play, Microsoft Store) are switched by hand: set `live: true` (and the URL, for the
+  Microsoft Store) in `stores` of `src/lib/channels.ts` when a listing is public.
 
 ## Pictures
 

@@ -15,8 +15,8 @@ import { usePlatform } from "@/lib/use-platform";
 // The way to install ZePhone, as on bun.com: the platforms in a row of tabs, then under them the ways to install it on that platform in a
 // second row of tabs, and the command or the button of the one that is picked. Everything is centred on the screen.
 
-const order: Platform[] = ["macos", "windows", "linux", "ios", "android", "huawei"];
-const tabNames: Record<Platform, string> = { macos: "macOS", windows: "Windows", linux: "Linux", ios: "iPhone & iPad", android: "Android", huawei: "Huawei" };
+const order: Platform[] = ["macos", "windows", "linux", "ios", "android"];
+const tabNames: Record<Platform, string> = { macos: "macOS", windows: "Windows", linux: "Linux", ios: "iPhone & iPad", android: "Android" };
 
 type Method = { channel: Channel; group: Group | null };
 
