@@ -58,7 +58,7 @@ export function platformPage(platform: Platform, release: Release | undefined): 
       return {
         platform,
         title: "ZePhone for Mac",
-        intro: "macOS 13 or later, on Apple silicon and Intel. Pick the way you like to install your software.",
+        intro: "macOS 13 or later, on Apple silicon. Pick the way you like to install your software.",
         groups: [
           {
             id: "mac",
@@ -71,7 +71,8 @@ export function platformPage(platform: Platform, release: Release | undefined): 
                 short: ".dmg",
                 kind: "direct",
                 summary: "Signed with a Developer ID and notarized by Apple.",
-                actions: [direct(release, "Apple silicon (.dmg)", /_aarch64\.dmg$/), direct(release, "Intel (.dmg)", /_x64\.dmg$/)],
+                actions: [direct(release, "Apple silicon (.dmg)", /_aarch64\.dmg$/)],
+                note: "Intel Macs are not supported.",
               }),
             ],
           },
